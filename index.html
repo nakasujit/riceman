@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Riceman</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f1a0f;
+      color: #e8f5e9;
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 60px;
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #a5d6a7;
+      letter-spacing: 2px;
+    }
+
+    nav a {
+      color: #c8e6c9;
+      text-decoration: none;
+      margin-left: 32px;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: #fff; }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      background: radial-gradient(ellipse at top, #1b3a1b 0%, #0f1a0f 70%);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #2e7d32;
+      color: #c8e6c9;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 20px;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: #ffffff;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 span { color: #66bb6a; }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #a5d6a7;
+      max-width: 560px;
+      line-height: 1.8;
+      margin-bottom: 44px;
+    }
+
+    .btn-group { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+
+    .btn {
+      padding: 14px 36px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+
+    .btn-primary { background: #43a047; color: #fff; border: none; }
+    .btn-secondary { background: transparent; color: #a5d6a7; border: 2px solid #388e3c; }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      max-width: 1000px;
+      margin: 80px auto;
+      padding: 0 24px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(102,187,106,0.15);
+      border-radius: 16px;
+      padding: 36px 28px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover { border-color: #66bb6a; transform: translateY(-4px); }
+
+    .card-icon { font-size: 2.4rem; margin-bottom: 16px; }
+    .card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; color: #c8e6c9; }
+    .card p { font-size: 0.92rem; color: #81c784; line-height: 1.7; }
+
+    .cta {
+      text-align: center;
+      padding: 100px 24px;
+      background: linear-gradient(135deg, #1b3a1b, #0f1a0f);
+    }
+
+    .cta h2 { font-size: 2.2rem; font-weight: 800; margin-bottom: 16px; }
+    .cta p { color: #a5d6a7; margin-bottom: 36px; font-size: 1.05rem; }
+
+    footer {
+      text-align: center;
+      padding: 32px;
+      color: #558b2f;
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">🌾 RICEMAN</div>
+    <nav>
+      <a href="#features">特徴</a>
+      <a href="#cta">始める</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <span class="hero-badge">✨ 新登場</span>
+    <h1>最高の体験を、<br /><span>Riceman</span> と共に。</h1>
+    <p>Riceman はシンプルで力強い。日常をもっとスマートに、もっと豊かにするためのプラットフォームです。</p>
+    <div class="btn-group">
+      <a href="#cta" class="btn btn-primary">無料で始める</a>
+      <a href="#features" class="btn btn-secondary">詳しく見る</a>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="card">
+      <div class="card-icon">⚡</div>
+      <h3>高速パフォーマンス</h3>
+      <p>ストレスのない快適な操作感。どんな環境でも安定したスピードを実現します。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔒</div>
+      <h3>安心のセキュリティ</h3>
+      <p>最新の暗号化技術でデータを守ります。あなたのプライバシーが最優先です。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌱</div>
+      <h3>シンプルな設計</h3>
+      <p>直感的なデザインで、誰でもすぐに使いこなせます。複雑な設定は不要です。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🤝</div>
+      <h3>チームで使える</h3>
+      <p>コラボレーション機能で、仲間と一緒にプロジェクトを進められます。</p>
+    </div>
+  </section>
+
+  <section class="cta" id="cta">
+    <h2>今すぐ <span style="color:#66bb6a">Riceman</span> を体験</h2>
+    <p>登録は無料。クレジットカード不要。</p>
+    <a href="#" class="btn btn-primary">無料アカウントを作成</a>
+  </section>
+
+  <footer>
+    &copy; 2026 Riceman. All rights reserved.
+  </footer>
+
+</body>
+</html>
